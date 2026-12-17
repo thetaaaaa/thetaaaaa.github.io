@@ -4,6 +4,7 @@ title_en: "Making Relationships Explicit: This Site's Semantic Design"
 summary: "用语义化 HTML 组织页面，用结构化数据连接作者、博客和文章，再通过 ORCID 与 Wikidata 接入外部资源。这是本站在静态页面之上做的一层知识组织。"
 date: 2026-10-09
 lang: zh
+columns: [methods]
 ---
 
 在[这个站点是怎么搭的]({{ '/2026/colophon/' | relative_url }})里，我介绍了本站的静态架构和写作流程。这里想补充另一个技术特点：页面除了展示文字，也明确描述这些文字的结构，以及作者、文章和站点之间的关系。

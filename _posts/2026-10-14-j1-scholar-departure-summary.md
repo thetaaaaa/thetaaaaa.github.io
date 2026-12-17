@@ -4,6 +4,7 @@ title_en: "Email Benefits, Phone Numbers, and Bank Accounts for Departing J-1 Sc
 summary: "美国电子羊毛"
 date: 2026-10-14
 lang: zh
+columns: [harvard]
 ---
 
 更新：2026-10-30。

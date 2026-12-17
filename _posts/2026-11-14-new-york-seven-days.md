@@ -3,6 +3,7 @@ title: "纽约旅行记录"
 summary: "交通、参观安排与返程。"
 date: 2026-11-14 00:00:00 +0000
 lang: zh
+columns: [travel]
 ---
 
 ## 交通

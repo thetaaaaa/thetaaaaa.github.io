@@ -1,36 +1,31 @@
-## 关于
+# Litao 的个人站点
 
-本仓库是个人站点的源码，站点本身在 **<https://www.litaolin.com>**。
+**[litaolin.com](https://litaolin.com)** · 林立涛（Litao Lin）的个人博客，本仓库是它的源码。
 
-作者是南京大学图书情报学博士生，前哈佛量化社会科学研究所研究员（Fellow）。站点内容为作者在美国的生活观察，以及个人研究和数据管理的经验分享。
+> 在美国的生活观察，个人研究和数据管理经验分享。
+>
+> *Notes from a year in the US, and on my research and data management.*
 
-## 技术说明
+## 关于作者
 
-Jekyll 4 静态站点，由 GitHub Actions 构建、发布到 GitHub Pages。推送到 `main` 即发布，没有后端。站点走 Cloudflare，访问统计由 Cloudflare Web Analytics 在边缘注入，不使用 cookie，仓库里没有相关代码。文章是 `_posts/` 下的 Markdown 文件。
+我是南京大学信息管理学院图书情报学博士生，研究中国历史文献中的地点记录，用到的方法包括自然语言处理、本体与关联数据、历史地理信息系统。2025 年 10 月至 2026 年 10 月，我在哈佛大学量化社会科学研究所（IQSS）担任研究员（Fellow）。
 
-搭建步骤、配置字段、日常写作的格式约定、字体切换、本地预览和几条容量与隐私上的注意事项，都写在站内这篇文章里：[这个站点是怎么搭的](https://litaolin.com/2026/colophon/)。
+更完整的介绍见站内的[关于](https://litaolin.com/about/)页面。
 
-## 正文样式与本地预览
+## 写些什么
 
-正文使用 Tailwind Typography，保留站点字体和配色；表格边框等调整位于 `assets/css/main.css`。不启用 Tailwind Preflight。
+站点的文章分为三个专栏：
 
-需要 Node.js 22 和项目所需的 Ruby/Bundler：
+- **[美国游记](https://litaolin.com/travel/)**：一年里走过的 17 个州和华盛顿特区，有长途旅行、周边一日游，也有城市漫步。
+- **[哈佛见闻](https://litaolin.com/harvard/)**：在哈佛和剑桥的一年，从安家、校园活动写到生活攻略。
+- **[方法与工具](https://litaolin.com/methods/)**：建站记录、程序开发和数据管理的方法，以及好用的工具。
 
-```sh
-npm ci
-npm run build:css
-bundle install
-bundle exec jekyll serve
-```
+全部文章按时间排列在[首页](https://litaolin.com)。想了解这个站点是怎么搭起来的，可以读[这个站点是怎么搭的](https://litaolin.com/2026/colophon/)。
 
-调整 `styles/typography.css` 或模板后重新运行 `npm run build:css`，也可另开终端运行 `npm run watch:css`。生成的 `assets/css/typography.css` 不入库，GitHub Actions 会在 Jekyll 构建前生成。
+## 联系
 
-## 图片放大
+- 邮箱：[litao@litaolin.com](mailto:litao@litaolin.com)
+- ORCID：[0000-0001-8287-936X](https://orcid.org/0000-0001-8287-936X)
+- 小红书：[主页](https://xhslink.cn/o/1AQ1Alyiox)
 
-正文图片可点击放大，用的是 medium-zoom。`npm run build:js` 把它从 `node_modules` 复制到 `assets/js/medium-zoom.min.js`（不入库，GitHub Actions 构建前生成），由站点自己托管，不走 CDN。本地预览前也要先运行一次。包在链接里的图片不放大。
-
-## 代码高亮
-
-代码块由 Shiki 上色（亮色 github-light、暗色 github-dark，跟随系统切换）。kramdown 不再调用 Rouge，GitHub Actions 在 `jekyll build` 之后运行 `npm run highlight`，由 `scripts/highlight.mjs` 改写 `_site` 里的 HTML。代码块要写明语言（如 ` ```bash `）才会上色。
-
-`jekyll serve` 的本地预览不经过这一步，代码块是无色的。要看高亮效果，先 `bundle exec jekyll build`，再 `npm run highlight`，然后打开 `_site` 里的页面。
+欢迎来信交流，也欢迎指出文章里的错误。

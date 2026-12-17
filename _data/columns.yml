@@ -1,0 +1,21 @@
+# 专栏。文章在 front matter 里写 columns: [travel]、[harvard] 或 [methods]，
+# 属于多个就写 columns: [travel, harvard]。不写就只出现在全部文章列表里。
+# 加一个新专栏：在这里加一项，再照 travel/index.html 建一个同名目录和页面。
+
+- id: travel
+  title: "美国游记"
+  title_en: "Travels in the US"
+  summary: "一年里走过的 17 个州和华盛顿特区：长途旅行、周边一日游和城市漫步。"
+  url: /travel/
+
+- id: harvard
+  title: "哈佛见闻"
+  title_en: "Notes from Harvard"
+  summary: "在哈佛和剑桥的一年：安家、校园活动和生活攻略。"
+  url: /harvard/
+
+- id: methods
+  title: "方法与工具"
+  title_en: "Methods & Tools"
+  summary: "建站记录、程序开发和数据管理的方法，以及好用的工具。"
+  url: /methods/

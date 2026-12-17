@@ -6,7 +6,7 @@ title: "文章"
 {%- comment -%}
   分页由 jekyll-paginate 处理（见 _config.yml 的 paginate / paginate_path）。
   第 1 页是 /，第 2 页起是 /page/2/、/page/3/……都由这一个文件生成。
-  导语只在第 1 页显示；后面的页直接从列表开始。
+  导语和专栏入口只在第 1 页显示；后面的页直接从列表开始。
 {%- endcomment -%}
 {%- assign posts = paginator.posts | default: site.posts -%}
 
@@ -19,22 +19,23 @@ title: "文章"
   <p class="standfirst-zh" lang="zh-Hans">{{ site.tagline }}</p>
   <p class="standfirst-en" lang="en">{{ site.tagline_en }}</p>
 </div>
+
+<nav class="columns" aria-label="专栏" lang="zh-Hans">
+  {%- for column in site.data.columns %}
+  {%- assign column_posts = site.posts | where_exp: "p", "p.columns contains column.id" %}
+  <a class="column-card" href="{{ column.url | relative_url }}">
+    <span class="column-card-title">{{ column.title | escape }}</span>
+    <span class="column-card-en" lang="en">{{ column.title_en | escape }}</span>
+    <span class="column-card-summary">{{ column.summary }}</span>
+    <span class="column-card-count">{{ column_posts.size }} 篇 →</span>
+  </a>
+  {%- endfor %}
+</nav>
 {%- endif %}
 
 <ol class="archive">
   {%- for post in posts %}
-  <li class="entry">
-    <time class="entry-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m" }}</time>
-    <div class="entry-body">
-      <a class="entry-title" lang="{% if post.title_lang %}{{ post.title_lang }}{% elsif post.lang == 'en' %}en{% else %}zh-Hans{% endif %}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-      {%- if post.title_en %}
-      <span class="entry-title-en" lang="en">{{ post.title_en | escape }}</span>
-      {%- endif %}
-      {%- if post.summary %}
-      <p class="entry-summary" lang="{% if post.lang == 'en' %}en{% else %}zh-Hans{% endif %}">{{ post.summary }}</p>
-      {%- endif %}
-    </div>
-  </li>
+  {%- include entry.html post=post %}
   {%- endfor %}
 </ol>
 

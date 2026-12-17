@@ -1,0 +1,14 @@
+{%- comment -%} 文章列表里的一条。用法：{% include entry.html post=post %} {%- endcomment -%}
+{%- assign post = include.post -%}
+  <li class="entry">
+    <time class="entry-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m" }}</time>
+    <div class="entry-body">
+      <a class="entry-title" lang="{% if post.title_lang %}{{ post.title_lang }}{% elsif post.lang == 'en' %}en{% else %}zh-Hans{% endif %}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      {%- if post.title_en %}
+      <span class="entry-title-en" lang="en">{{ post.title_en | escape }}</span>
+      {%- endif %}
+      {%- if post.summary %}
+      <p class="entry-summary" lang="{% if post.lang == 'en' %}en{% else %}zh-Hans{% endif %}">{{ post.summary }}</p>
+      {%- endif %}
+    </div>
+  </li>

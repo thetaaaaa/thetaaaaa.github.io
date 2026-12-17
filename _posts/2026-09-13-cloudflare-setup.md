@@ -4,6 +4,7 @@ title_en: "A Day with Cloudflare: Notes on Wiring Up a Domain"
 summary: "买域名、配 DNS、签证书、接统计、试迁移。真正花时间的不是操作本身，而是几个反直觉的地方——证书签发必须先把 CDN 关掉，统计脚本可以不经过仓库，以及同一个编码问题在一天里出现了三次。"
 date: 2026-09-13
 lang: zh
+columns: [methods]
 ---
 
 站点本身怎么搭的，写在《[这个站点是怎么搭的]({{ '/2026/colophon/' | relative_url }})》里，这里不重复。它一直挂在 `用户名.github.io` 这个地址上；今天把自己的域名接上了，顺带配了 Cloudflare 的一整套东西。操作本身不复杂，值得记的是几个不照着文档走就会卡住的地方。

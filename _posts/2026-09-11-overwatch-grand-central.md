@@ -4,6 +4,7 @@ title_en: From Overwatch into Grand Central
 summary: 圣地巡礼：探访《守望先锋》“中城”地图的现实原型
 date: 2026-09-11
 lang: zh
+columns: [travel]
 ---
 在纽约探访《守望先锋》“中城”地图的现实原型。游戏里那张以纽约为背景的地图，车站大厅那一段，一眼就能认出原型是中央车站（Grand Central Terminal）。我去实地看了一次，录了一段。
 
