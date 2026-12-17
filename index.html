@@ -3,15 +3,26 @@ layout: default
 title: "文章"
 ---
 
+{%- comment -%}
+  分页由 jekyll-paginate 处理（见 _config.yml 的 paginate / paginate_path）。
+  第 1 页是 /，第 2 页起是 /page/2/、/page/3/……都由这一个文件生成。
+  导语只在第 1 页显示；后面的页直接从列表开始。
+{%- endcomment -%}
+{%- assign posts = paginator.posts | default: site.posts -%}
+
+{%- if paginator.page and paginator.page > 1 %}
+<h1 class="page-heading">文章 <span class="page-heading-num">第 {{ paginator.page }} 页，共 {{ paginator.total_pages }} 页</span></h1>
+{%- else %}
 <h1 class="visually-hidden">{{ page.title | escape }}</h1>
 
 <div class="standfirst">
   <p class="standfirst-zh" lang="zh-Hans">{{ site.tagline }}</p>
   <p class="standfirst-en" lang="en">{{ site.tagline_en }}</p>
 </div>
+{%- endif %}
 
 <ol class="archive">
-  {%- for post in site.posts %}
+  {%- for post in posts %}
   <li class="entry">
     <time class="entry-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m" }}</time>
     <div class="entry-body">
@@ -29,4 +40,36 @@ title: "文章"
 
 {%- if site.posts.size == 0 %}
 <p class="empty">还没有文章。在 <code>_posts</code> 里新建一个 <code>2026-09-09-标题.md</code> 就会出现在这里。</p>
+{%- endif %}
+
+{%- if paginator.total_pages > 1 %}
+{%- assign first_page_path = '/' -%}
+<nav class="pager" aria-label="文章分页" lang="zh-Hans">
+  {%- if paginator.previous_page %}
+  {%- if paginator.previous_page == 1 %}{% assign prev_path = first_page_path %}{% else %}{% assign prev_path = paginator.previous_page_path %}{% endif %}
+  <a class="pager-step pager-prev" href="{{ prev_path | relative_url }}" rel="prev">← 较新</a>
+  {%- else %}
+  <span class="pager-step pager-prev" aria-hidden="true">← 较新</span>
+  {%- endif %}
+
+  <ol class="pager-pages">
+    {%- for n in (1..paginator.total_pages) %}
+    <li>
+      {%- if n == paginator.page %}
+      <span class="pager-num" aria-current="page">{{ n }}</span>
+      {%- elsif n == 1 %}
+      <a class="pager-num" href="{{ first_page_path | relative_url }}" aria-label="第 1 页">1</a>
+      {%- else %}
+      <a class="pager-num" href="{{ site.paginate_path | replace: ':num', n | relative_url }}" aria-label="第 {{ n }} 页">{{ n }}</a>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+
+  {%- if paginator.next_page %}
+  <a class="pager-step pager-next" href="{{ paginator.next_page_path | relative_url }}" rel="next">较早 →</a>
+  {%- else %}
+  <span class="pager-step pager-next" aria-hidden="true">较早 →</span>
+  {%- endif %}
+</nav>
 {%- endif %}

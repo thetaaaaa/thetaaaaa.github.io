@@ -144,7 +144,8 @@ body {
   border-bottom: 1px solid transparent;
 }
 .masthead-nav a:hover { color: var(--ink); border-bottom-color: var(--rule); }
-.masthead-nav a[aria-current="page"] {
+.masthead-nav a[aria-current="page"],
+.masthead-nav a[aria-current="true"] {
   color: var(--ink);
   border-bottom-color: var(--seal);
 }
@@ -229,6 +230,50 @@ main {
   color: var(--ink-soft);
   font-family: var(--han), var(--latin);
   font-size: .9375rem;
+}
+
+/* 文章目录分页 */
+.page-heading {
+  margin: 3.5rem 0 2.5rem;
+  font-family: var(--han), var(--latin);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.page-heading-num {
+  margin-left: .5rem;
+  font-size: .875rem;
+  font-weight: 400;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.pager {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  font-family: var(--han), var(--latin);
+  font-size: .9375rem;
+}
+.pager a { color: var(--ink-soft); text-decoration: none; }
+.pager a:hover { color: var(--seal); }
+.pager-step { white-space: nowrap; }
+span.pager-step { color: var(--ink-faint); opacity: .45; }
+.pager-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem .875rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.pager-num[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 2px solid var(--seal);
 }
 
 /* ── 文章 ────────────────────────────────────────────────── */
@@ -478,6 +523,7 @@ main {
     gap: .375rem;
   }
   .entry-date { padding-top: 0; }
+  .page-heading { margin: 2.5rem 0 2rem; }
   .title-block h1 { font-size: 1.5rem; }
   .siblings { flex-direction: column; gap: 1.25rem; }
   .sibling, .sibling-fwd { max-width: 100%; text-align: left; margin-left: 0; }

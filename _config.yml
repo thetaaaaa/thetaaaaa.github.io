@@ -7,7 +7,7 @@ title_en: "Litao"                    # 拉丁文写法，显示在名字下方
 author_name: "林立涛"
 author_name_en: "Litao Lin"
 tagline: "在美国的生活观察，个人研究和数据管理经验分享。"
-tagline_en: "Notes from a year in the US, and on how research datasets actually get built."
+tagline_en: "Notes from a year in the US, and on my research and data management."
 
 email: "litao@litaolin.com"    # 页脚的联系邮箱
 github_username: "thetaaaaa"        # GitHub 用户名，页脚和「关于」页会链到你的主页
@@ -22,7 +22,7 @@ baseurl: ""                          # 用 USERNAME.github.io 仓库就留空
 
 lang: "zh"
 locale: "zh_CN"                      # og:locale 用下划线格式，head.html 读的是这个键
-description: "在美国的生活观察，以及数据集建设、程序开发的规范方法与工具推荐，以 CBDB 为例。"
+description: "在美国的生活观察，个人研究和数据管理经验分享。"
 
 # 正文字体：想换成黑体（Windows 下屏显更清晰），把 serif 改成 sans
 typeface: serif
@@ -42,6 +42,12 @@ timezone: America/New_York
 plugins:
   - jekyll-feed
   - jekyll-sitemap
+  - jekyll-paginate
+
+# 首页文章目录分页：每页 10 篇，第 2 页起地址为 /page/2/、/page/3/……
+# jekyll-paginate 只对根目录的 index.html 生效。
+paginate: 10
+paginate_path: "/page/:num/"
 
 feed:
   path: feed.xml

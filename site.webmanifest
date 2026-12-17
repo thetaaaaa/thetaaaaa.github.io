@@ -1,7 +1,7 @@
 {
   "name": "Litao",
   "short_name": "Litao",
-  "description": "在美国的生活观察，以及数据集建设、程序开发的规范方法与工具推荐，以 CBDB 为例。",
+  "description": "在美国的生活观察，个人研究和数据管理经验分享。",
   "lang": "zh-Hans",
   "start_url": "/",
   "scope": "/",

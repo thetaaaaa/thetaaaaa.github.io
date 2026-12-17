@@ -7,6 +7,7 @@ gem "jekyll", "~> 4.4"
 group :jekyll_plugins do
   gem "jekyll-feed"
   gem "jekyll-sitemap"
+  gem "jekyll-paginate"   # 首页文章目录分页
 end
 
 gem "webrick"   # 本地预览用

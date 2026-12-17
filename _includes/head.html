@@ -34,14 +34,20 @@
   {%- assign og_locale = site.locale -%}
 {%- endif -%}
 
-<title>{% if page.title and page.title != site.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+{%- comment -%} 文章目录第 2 页起，标题带上页码，免得各页在搜索结果和标签栏里重名 {%- endcomment -%}
+{%- if paginator.page and paginator.page > 1 -%}
+  {%- capture page_suffix %} · 第 {{ paginator.page }} 页{% endcapture -%}
+{%- else -%}
+  {%- assign page_suffix = '' -%}
+{%- endif -%}
+<title>{% if page.title and page.title != site.title %}{{ page.title | escape }}{{ page_suffix }} | {% endif %}{{ site.title | escape }}</title>
 <meta name="description" content="{{ seo_desc | escape }}">
 <link rel="canonical" href="{{ seo_url }}">
 
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
 <meta property="og:locale" content="{{ og_locale }}">
-<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}{{ page_suffix }}">
 <meta property="og:description" content="{{ seo_desc | escape }}">
 <meta property="og:url" content="{{ seo_url }}">
 {%- if share_image %}
@@ -56,7 +62,7 @@
 {%- endif %}
 
 <meta name="twitter:card" content="{% if share_image %}summary_large_image{% else %}summary{% endif %}">
-<meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+<meta name="twitter:title" content="{{ page.title | default: site.title | escape }}{{ page_suffix }}">
 <meta name="twitter:description" content="{{ seo_desc | escape }}">
 {%- if share_image %}
 <meta name="twitter:image" content="{{ share_image.path | absolute_url }}">
