@@ -2,22 +2,21 @@
 layout: default
 ---
 {%- comment -%}
-  专栏页：列出 front matter 里 columns 含本专栏 id 的全部文章。
+  专栏页：和首页同一个结构，只是列表换成 columns 含本专栏 id 的文章。
   专栏的名称和简介从 _data/columns.yml 读，页面只需写 column: <id>。
 {%- endcomment -%}
 {%- assign column = site.data.columns | where: "id", page.column | first -%}
 {%- assign column_posts = site.posts | where_exp: "p", "p.columns contains page.column" -%}
 
-<div class="column-head">
-  <p class="column-kicker" lang="zh-Hans">专栏</p>
-  <h1 lang="zh-Hans">{{ column.title | escape }}</h1>
-  {%- if column.title_en %}
-  <p class="column-title-en" lang="en">{{ column.title_en | escape }}</p>
-  {%- endif %}
-  {%- if column.summary %}
-  <p class="column-summary" lang="zh-Hans">{{ column.summary }}</p>
-  {%- endif %}
+<h1 class="visually-hidden">{{ column.title | escape }}</h1>
+
+{%- if column.summary %}
+<div class="standfirst">
+  <p class="standfirst-zh" lang="zh-Hans">{{ column.summary }}</p>
 </div>
+{%- endif %}
+
+{% include column-nav.html current=page.column %}
 
 <ol class="archive">
   {%- for post in column_posts %}
@@ -28,5 +27,3 @@ layout: default
 {%- if column_posts.size == 0 %}
 <p class="empty">这个专栏还没有文章。</p>
 {%- endif %}
-
-<p class="column-back" lang="zh-Hans"><a href="{{ '/' | relative_url }}">← 全部文章</a></p>
