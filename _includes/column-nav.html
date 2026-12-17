@@ -1,12 +1,13 @@
 {%- comment -%}
   文章列表上方的分类标签：全部 + 各专栏，后面跟篇数。
   用法：{% include column-nav.html current="all" %}，专栏页传专栏 id。
+  include 和调用它的页面共用变量，这里的变量名都加 nav_ 前缀，别和外面重名。
   标签压在列表第一道细线上，当前项用朱批色下划线标出，和顶部导航一致。
 {%- endcomment -%}
 <nav class="filter" aria-label="按专栏浏览" lang="zh-Hans">
   <a href="{{ '/' | relative_url }}"{% if include.current == 'all' %} aria-current="{% if paginator.page > 1 %}true{% else %}page{% endif %}"{% endif %}>全部<span class="filter-count">{{ site.posts.size }}<span class="visually-hidden"> 篇</span></span></a>
-  {%- for column in site.data.columns %}
-  {%- assign column_posts = site.posts | where_exp: "p", "p.columns contains column.id" %}
-  <a href="{{ column.url | relative_url }}"{% if include.current == column.id %} aria-current="page"{% endif %}>{{ column.title | escape }}<span class="filter-count">{{ column_posts.size }}<span class="visually-hidden"> 篇</span></span></a>
+  {%- for nav_column in site.data.columns %}
+  {%- assign nav_count = site.posts | where_exp: "p", "p.columns contains nav_column.id" | size %}
+  <a href="{{ nav_column.url | relative_url }}"{% if include.current == nav_column.id %} aria-current="page"{% endif %}>{{ nav_column.title | escape }}<span class="filter-count">{{ nav_count }}<span class="visually-hidden"> 篇</span></span></a>
   {%- endfor %}
 </nav>
