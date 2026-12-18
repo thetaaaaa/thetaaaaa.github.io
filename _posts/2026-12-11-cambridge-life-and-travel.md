@@ -12,7 +12,7 @@ columns: [travel, harvard]
 
 ## 在剑桥安家
 
-从[住处与通勤]({% post_url 2026-12-11-somerville-fifteen-minute-life %})写起，接着是租房、校卡、图书馆和校园里的讲座。
+从[我在美国住过的百年老房子]({% post_url 2026-12-19-beacon-street-housing %})说起，聊聊步行十五分钟就能到的工位、地铁站和超市，以及这片街区的地价。
 
 ## 长途旅行
 
