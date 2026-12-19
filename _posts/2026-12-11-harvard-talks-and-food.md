@@ -27,8 +27,3 @@ columns: [harvard]
 除了直接查看 [CrimsonEats 的活动列表](https://github.com/thetaaaaa/CrimsonEats)，还可以把活动加进自己的日历。项目会生成一个可订阅的 [ICS 日历](https://raw.githubusercontent.com/thetaaaaa/CrimsonEats/main/events.ics)：在 Outlook 里选择从 Internet 添加日历，粘贴这个链接并订阅，之后就能在日历中查看活动时间、地点和原始活动页面。
 
 这个项目汇总的是公开活动信息，不是哈佛官方服务，覆盖范围也限于目前监测的几个日历。活动安排或餐食信息可能变化，参加前最好点开原始活动页面确认时间、地点和参与要求。
-
-参加晚间活动时，回程也可以提前安排。我在哈佛期间记下的夜间按需接驳车运营时段是晚上 7 点到凌晨 3 点。
-
-![夜间接驳车](../assets/img/2026-12-11-harvard-talks-and-food/05-p34-6.webp)
-*夜间接驳车*
