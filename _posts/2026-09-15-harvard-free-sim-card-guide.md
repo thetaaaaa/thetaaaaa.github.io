@@ -1,6 +1,6 @@
 ---
-title: "哈佛大学免费电话卡领取攻略及信号质量横评"
-title_en: "Harvard Free SIM Card Guide: Three Major U.S. Carriers Compared"
+title: "哈佛送的手机卡：一年 $199 无限流量，三家网络哪个信号最好？"
+title_en: "Harvard's Free SIM Card: Unlimited Data for $199 a Year, and Which Network Has the Best Signal"
 summary: "哈佛 HIO 免费电话卡的领取地点、US Mobile 与 Mint 套餐对比，以及 Warp、Dark Star、Light Speed 的实际使用体验。"
 date: 2026-09-15
 lang: zh
