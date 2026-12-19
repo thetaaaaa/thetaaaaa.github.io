@@ -69,6 +69,12 @@ columns: [travel]
 
 建筑本身非常值得参观。
 
+玩过《守望先锋》的话，这里还是一次“圣地巡礼”：游戏里以纽约为背景的“中城”地图，车站大厅那一段一眼就能认出原型是中央车站（Grand Central Terminal）。我去实地看了一次，录了一段。
+
+<div class="embed">
+<iframe src="https://player.bilibili.com/player.html?bvid=BV1Sxk3BpEQA&amp;autoplay=0&amp;high_quality=1&amp;danmaku=0" title="实地探访纽约中央车站" loading="lazy" scrolling="no" frameborder="no" allowfullscreen></iframe>
+</div>
+
 ### 帝国大厦、熨斗大厦、洛克菲勒中心等
 
 看天气和时间选择是否要前往付费观景台，无需预约。
