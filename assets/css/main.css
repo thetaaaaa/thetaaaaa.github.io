@@ -707,6 +707,7 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
 }
 .map-canvas .leaflet-control-attribution { font-size: .65rem; }
 .map-canvas .leaflet-tooltip { font-family: var(--han-sans); }
+.map-canvas .map-reset { font-size: 1.15rem; line-height: 30px; text-decoration: none; }
 @media (prefers-color-scheme: dark) {
   .map-canvas .map-streets { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.85); }
   .map-canvas .leaflet-bar a,

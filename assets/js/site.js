@@ -177,7 +177,29 @@
         var base = e.layer === satellite ? 'satellite' : 'streets';
         layer.eachLayer(function (l) { l.setStyle(styleFor(l.feature, base)); });
       });
-      map.fitBounds(layer.getBounds(), { padding: [12, 12] });
+      var home = layer.getBounds();
+      map.fitBounds(home, { padding: [12, 12] });
+
+      /* 复位按钮：放在缩放按钮下面，点一下回到最初的视野 */
+      var Reset = L.Control.extend({
+        options: { position: 'topleft' },
+        onAdd: function () {
+          var bar = L.DomUtil.create('div', 'leaflet-bar');
+          var a = L.DomUtil.create('a', 'map-reset', bar);
+          a.href = '#';
+          a.setAttribute('role', 'button');
+          a.title = '回到初始位置';
+          a.setAttribute('aria-label', '回到初始位置');
+          a.textContent = '⟲';
+          L.DomEvent.disableClickPropagation(bar);
+          L.DomEvent.on(a, 'click', function (e) {
+            L.DomEvent.preventDefault(e);
+            map.flyToBounds(home, { padding: [12, 12], duration: .6 });
+          });
+          return bar;
+        }
+      });
+      new Reset().addTo(map);
 
       /* 底图 8 秒内一张都没加载出来（比如网络屏蔽），换回静态图。
          tileload 是图层的事件，地图对象收不到，所以挂在图层上 */
