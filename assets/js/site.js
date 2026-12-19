@@ -15,6 +15,63 @@
     h.appendChild(a);
   });
 
+  /* 文章目录：二级标题（含其下的三级标题）不少于 3 个时生成。
+     宽屏固定在正文右侧并高亮当前小节；窄屏放在正文开头，可折叠。
+     front matter 写 toc: false 可关闭（post.html 会给 .prose 加 data-toc="off"）。 */
+  var heads = Array.prototype.slice.call(prose.querySelectorAll('h2[id], h3[id]'));
+  if (prose.dataset.toc !== 'off' && prose.querySelectorAll('h2[id]').length >= 3) {
+    var nav = document.createElement('nav');
+    nav.className = 'toc not-prose';
+    nav.setAttribute('aria-label', '目录');
+    var box = document.createElement('details');
+    var summary = document.createElement('summary');
+    summary.textContent = '目录';
+    var list = document.createElement('ol');
+    var links = heads.map(function (h) {
+      var copy = h.cloneNode(true);
+      var anchor = copy.querySelector('.heading-anchor');
+      if (anchor) anchor.remove();
+      var li = document.createElement('li');
+      li.className = 'toc-' + h.tagName.toLowerCase();
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = copy.textContent.trim();
+      li.appendChild(a);
+      list.appendChild(li);
+      return a;
+    });
+    box.appendChild(summary);
+    box.appendChild(list);
+    nav.appendChild(box);
+    prose.parentNode.insertBefore(nav, prose);
+
+    /* 宽屏常开，窄屏默认收起 */
+    var wide = window.matchMedia('(min-width: 72rem)');
+    var syncOpen = function () { box.open = wide.matches; };
+    syncOpen();
+    if (wide.addEventListener) wide.addEventListener('change', syncOpen);
+
+    /* 高亮当前小节：最后一个越过视口上方三分之一的标题 */
+    var current = -1;
+    var ticking = false;
+    var spy = function () {
+      ticking = false;
+      var line = window.innerHeight / 3;
+      var idx = -1;
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getBoundingClientRect().top <= line) idx = i; else break;
+      }
+      if (idx === current) return;
+      if (current >= 0) links[current].removeAttribute('aria-current');
+      if (idx >= 0) links[idx].setAttribute('aria-current', 'location');
+      current = idx;
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(spy); }
+    }, { passive: true });
+    spy();
+  }
+
   /* 正文图片点击放大。medium-zoom 随站点一起发布，没加载到就跳过；带链接的图片不放大 */
   if (window.mediumZoom) {
     var imgs = Array.prototype.filter.call(prose.querySelectorAll('img'), function (img) {

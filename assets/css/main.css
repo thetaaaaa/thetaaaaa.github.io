@@ -160,9 +160,9 @@ main {
 
 /* 全站唯一的大动作：一道朱批竖线，把中英两行绑成一个单元 */
 .standfirst {
+  position: relative;
   margin: 3.5rem 0 4rem;
   padding-left: 1.125rem;
-  border-left: 2px solid var(--seal);
 }
 .standfirst p { margin: 0; }
 .standfirst-zh {
@@ -316,8 +316,8 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
 .essay { margin-top: 3.5rem; }
 
 .title-block {
+  position: relative;
   padding-left: 1.125rem;
-  border-left: 2px solid var(--seal);
 }
 .title-block h1 {
   margin: 0;
@@ -699,6 +699,7 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
 
 .prose figure.map { display: block; }
 .map-canvas {
+  isolation: isolate;   /* Leaflet 控件的 z-index 1000 只在地图内部生效，不盖住进度条和放大图 */
   width: 100%;
   aspect-ratio: 4 / 3;
   border: 1px solid var(--rule);
@@ -728,6 +729,151 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
   .map-canvas .leaflet-control-layers,
   .map-canvas .leaflet-control-attribution { background: var(--paper-well); color: var(--ink-soft); }
   .map-canvas .leaflet-control-attribution a { color: var(--ink-soft); }
+}
+
+/* ── 文章目录 ────────────────────────────────────────────────
+   窄屏：正文开头一个可折叠的块。宽屏：固定在正文右侧留白处。 */
+
+.prose h2[id], .prose h3[id] { scroll-margin-top: 1.5rem; }
+
+.toc {
+  margin: -1.25rem 0 2.25rem;
+  font-family: var(--han-sans);
+  font-size: .875rem;
+  line-height: 1.6;
+}
+.toc details {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.toc summary {
+  padding: .6rem 0;
+  color: var(--ink-soft);
+  cursor: pointer;
+  list-style: none;
+}
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after {
+  content: "＋";
+  float: right;
+  color: var(--ink-faint);
+}
+.toc details[open] summary::after { content: "－"; }
+.toc ol { list-style: none; margin: 0; padding: 0 0 .75rem; }
+.toc li { margin: 0; }
+.toc .toc-h3 { padding-left: 1em; font-size: .95em; }
+.toc a {
+  display: block;
+  padding: .2rem 0 .2rem .75rem;
+  border-left: 2px solid transparent;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color .15s ease, border-color .15s ease;
+}
+.toc a:hover { color: var(--ink); }
+.toc a[aria-current] { color: var(--seal); border-left-color: var(--seal); }
+
+@media (min-width: 72rem) {
+  .toc {
+    position: fixed;
+    top: 6rem;
+    left: calc(50% + var(--measure) / 2 + 2.5rem);
+    width: 13rem;
+    max-height: calc(100vh - 9rem);
+    overflow-y: auto;
+    margin: 0;
+    font-size: .8125rem;
+    scrollbar-width: thin;
+  }
+  .toc details { border: 0; }
+  .toc summary {
+    padding: 0 0 .5rem .75rem;
+    color: var(--ink-faint);
+    cursor: default;
+    pointer-events: none;   /* 宽屏常开，不让点标题收起 */
+  }
+  .toc summary::after,
+  .toc details[open] summary::after { content: none; }
+  .toc ol { border-left: 1px solid var(--rule); padding: 0; }
+  .toc a { margin-left: -1px; }
+}
+
+/* ── 动效 ────────────────────────────────────────────────────
+   只在切换和确认操作时动，读正文时什么都不动。
+   系统开了「减少动态效果」时，开头的全局规则会把时长压到几乎为零。 */
+
+/* 1. 朱批竖线落笔：竖线从上往下画出，标题随后淡入 */
+.title-block::before,
+.standfirst::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--seal);
+  transform-origin: top;
+  animation: seal-draw .55s cubic-bezier(.3, .7, .4, 1) both;
+}
+.title-block > *,
+.standfirst > * { animation: rise-in .5s .18s ease-out both; }
+@keyframes seal-draw { from { transform: scaleY(0); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* 2. 页面之间平滑过渡（浏览器原生 View Transitions，不支持的浏览器照常跳转）。
+   顶栏原地不动，专栏标签的朱红下划线从旧位置滑到新位置。 */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .22s; }
+.masthead { view-transition-name: masthead; }
+.filter a[aria-current] { view-transition-name: filter-current; }
+::view-transition-group(filter-current) { animation-duration: .3s; }
+
+/* 3. 悬停：颜色和下划线柔和过渡，不再瞬间跳变 */
+.prose a,
+.masthead-nav a,
+.entry-title,
+.filter a,
+.pager a,
+.sibling-title,
+.colophon-links a,
+.tl-tab,
+.tl-step button {
+  transition: color .15s ease, text-decoration-color .15s ease, border-color .15s ease;
+}
+
+/* 4. 脚注跳转：目标那一条底色闪一下再褪去，跳回正文时编号同样提示 */
+.prose .footnotes li,
+.prose sup[id^="fnref"] { scroll-margin-top: 2rem; }
+.prose .footnotes li:target,
+.prose sup[id^="fnref"]:target { animation: target-flash 1.8s ease-out; }
+@keyframes target-flash {
+  0%, 25% { background-color: color-mix(in srgb, var(--seal) 16%, transparent); }
+  100% { background-color: transparent; }
+}
+
+/* 5. 时间线切换年份：新节点淡入（从 hidden 变为显示时动画会重新播放） */
+.prose .timeline.is-live .tl-item:not([hidden]) { animation: rise-in .28s ease-out; }
+
+/* 6. 阅读进度条：页面顶部一道朱红细线随滚动变长。
+   纯 CSS 的滚动驱动动画，不支持的浏览器不显示，不影响阅读。 */
+@supports (animation-timeline: scroll()) {
+  article.essay::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    height: 2px;
+    background: var(--seal);
+    transform-origin: left;
+    animation: read-progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes read-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 }
 
 /* ── 焦点可见 ────────────────────────────────────────────── */
@@ -778,6 +924,8 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
   }
   .embed { display: none; }
   .tl-track, .tl-step { display: none !important; }
+  article.essay::before { display: none; }
+  .toc { display: none; }
   .prose .timeline.is-live .tl-item[hidden] { display: block; }
   .prose h2, .prose h3 { break-after: avoid; }
   .prose blockquote, .prose figure { break-inside: avoid; }
