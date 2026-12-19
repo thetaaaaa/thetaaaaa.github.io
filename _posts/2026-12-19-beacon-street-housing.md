@@ -43,9 +43,10 @@ Somerville 市政府的 [房产评估数据库](https://gis.vgsi.com/somervillem
 
 这个位置好在哪里，我住的时候就有体会。这里虽然属于 Somerville，但走路15分钟左右就能到剑桥的工位、地铁站和大超市，不买车也能把学习、工作和生活安排妥当。
 
-![在剑桥与Somerville生活期间的十五分钟通勤范围](/assets/img/2026-12-11-somerville-fifteen-minute-life/02-hm-1.webp)
-
-*我之前记录的日常生活和通勤范围。*
+<figure class="map" data-map="/assets/data/somerville-fifteen-minute-life.geojson">
+<img src="/assets/img/2026-12-11-somerville-fifteen-minute-life/02-hm-1.webp" alt="十五分钟步行范围（半径880米）和五十分钟公共交通范围（半径6.8公里）的卫星地图">
+<figcaption>内圈是15分钟步行范围（半径880米），外圈是50分钟公共交通范围（半径6.8公里）。<a href="/assets/data/somerville-fifteen-minute-life.kml" download>下载 KML 文件</a>，可用 Google Earth 打开。</figcaption>
+</figure>
 
 附近有大学、工作机会、公共交通和生活配套，这些都是这片街区地价高的原因。
 

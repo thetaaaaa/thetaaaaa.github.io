@@ -1,4 +1,4 @@
-/* 给正文标题加一个可点的锚，正文图片点击放大。无第三方请求，失败时页面照常可读。 */
+/* 给正文标题加一个可点的锚，正文图片点击放大，以及时间线和地图的交互。除地图底图外无第三方请求，失败时页面照常可读。 */
 (function () {
   'use strict';
 
@@ -106,4 +106,100 @@
     var start = items.findIndex(function (li) { return li.hasAttribute('data-default'); });
     select(start < 0 ? items.length - 1 : start);
   });
+
+  /* 交互地图：<figure class="map" data-map="xxx.geojson"> 里放一张静态图作退路。
+     只在有地图的页面按需加载 Leaflet；数据或底图加载失败就保留静态图。 */
+  var maps = prose.querySelectorAll('figure[data-map]');
+  if (maps.length) {
+    /* Leaflet 和本文件同在 assets/ 下：按本文件的地址找，baseurl 变了也不受影响 */
+    var self = document.currentScript && document.currentScript.src;
+    var vendor = self ? new URL('../vendor/leaflet/', self).href : '/assets/vendor/leaflet/';
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = vendor + 'leaflet.css';
+    document.head.appendChild(css);
+    var js = document.createElement('script');
+    js.src = vendor + 'leaflet.js';
+    js.onload = function () { maps.forEach(initMap); };
+    document.head.appendChild(js);
+  }
+
+  function initMap(fig) {
+    var L = window.L;
+    var fallback = fig.querySelector('img');
+    fetch(fig.dataset.map).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (data) {
+      var box = document.createElement('div');
+      box.className = 'map-canvas not-prose';
+      box.setAttribute('role', 'region');
+      box.setAttribute('aria-label', fallback ? fallback.alt : '交互地图');
+      fig.insertBefore(box, fig.firstChild);
+      if (fallback) fallback.hidden = true;
+
+      var map = L.map(box, {
+        scrollWheelZoom: false,          /* 不抢页面滚动：点一下地图后才用滚轮缩放 */
+        dragging: !L.Browser.mobile      /* 手机上单指照常滚动页面，双指缩放和平移地图 */
+      });
+      map.once('focus click', function () { map.scrollWheelZoom.enable(); });
+
+      /* 街道图用 OpenStreetMap 官方瓦片（按其使用政策署名）；深色模式由 CSS 滤镜调暗 */
+      var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        className: 'map-streets',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 贡献者'
+      });
+      var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
+      });
+      streets.addTo(map);
+      L.control.layers({ '街道': streets, '卫星': satellite }, null, { position: 'topright' }).addTo(map);
+
+      /* 街道图上用站点的朱红和灰；卫星图偏暗，换成黄和白才看得清 */
+      var style = getComputedStyle(document.documentElement);
+      var palettes = {
+        streets: { walk: style.getPropertyValue('--seal').trim() || '#8e2c3b', transit: style.getPropertyValue('--ink-soft').trim() || '#5a5f66' },
+        satellite: { walk: '#ffd166', transit: '#ffffff' }
+      };
+      function styleFor(f, base) {
+        var c = palettes[base];
+        return f.properties.id === 'walk'
+          ? { color: c.walk, weight: 2.5, fillColor: c.walk, fillOpacity: .15 }
+          : { color: c.transit, weight: 2, dashArray: '6 6', fillColor: c.transit, fillOpacity: .05 };
+      }
+      var layer = L.geoJSON(data, {
+        style: function (f) { return styleFor(f, 'streets'); },
+        onEachFeature: function (f, l) { l.bindTooltip(f.properties.name, { sticky: true }); }
+      }).addTo(map);
+      map.on('baselayerchange', function (e) {
+        var base = e.layer === satellite ? 'satellite' : 'streets';
+        layer.eachLayer(function (l) { l.setStyle(styleFor(l.feature, base)); });
+      });
+      map.fitBounds(layer.getBounds(), { padding: [12, 12] });
+
+      /* 底图 8 秒内一张都没加载出来（比如网络屏蔽），换回静态图。
+         tileload 是图层的事件，地图对象收不到，所以挂在图层上 */
+      var loaded = false;
+      function onFirstTile() {
+        if (loaded) return;
+        loaded = true;
+        /* 地图真正出来了才告诉读者怎么操作 */
+        var cap = fig.querySelector('figcaption');
+        if (!cap) return;
+        var hint = document.createElement('span');
+        hint.textContent = (L.Browser.mobile ? '双指拖动和缩放地图' : '地图可以拖动，点击后可用滚轮缩放') + '，右上角可切换卫星图。';
+        cap.insertBefore(hint, cap.querySelector('a'));
+      }
+      streets.once('tileload', onFirstTile);
+      satellite.once('tileload', onFirstTile);
+      setTimeout(function () {
+        if (loaded || !fallback) return;
+        map.remove();
+        box.remove();
+        fallback.hidden = false;
+      }, 8000);
+    }).catch(function () { /* 保留静态图 */ });
+  }
 })();
