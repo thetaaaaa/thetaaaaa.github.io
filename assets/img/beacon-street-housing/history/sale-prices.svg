@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img" aria-labelledby="title desc">
+<title id="title">1919年至2019年76–78 Beacon Street历史房产成交价</title>
+<desc id="desc">1919年4500美元、1971年31000美元、2019年1650000美元。线性条形图。100年间成交价格约为原来的367倍，未经通胀调整。</desc>
+<rect width="800" height="440" rx="12" fill="#f5f2ec"/>
+<g font-family="system-ui, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" fill="#283747">
+<text x="40" y="45" font-size="26" font-weight="700">76–78 Beacon Street 历史成交价</text>
+<text x="40" y="70" font-size="15" fill="#546673">已查证的三次连房带地交易 · 当年名义美元</text>
+<g font-size="22" font-weight="600">
+<text x="40" y="121">1919年</text><text x="760" y="121" text-anchor="end">$4,500</text>
+<text x="40" y="194">1971年</text><text x="760" y="194" text-anchor="end">$31,000</text>
+<text x="40" y="267">2019年</text><text x="760" y="267" text-anchor="end">$1,650,000</text>
+</g>
+<g fill="#d9dedc">
+<rect x="40" y="136" width="720" height="16" rx="3"/>
+<rect x="40" y="209" width="720" height="16" rx="3"/>
+<rect x="40" y="282" width="720" height="16" rx="3"/>
+</g>
+<rect x="40" y="136" width="1.9636" height="16" fill="#365e73"/>
+<rect x="40" y="209" width="13.5273" height="16" fill="#365e73"/>
+<rect x="40" y="282" width="720" height="16" rx="3" fill="#b18549"/>
+<line x1="40" y1="328" x2="760" y2="328" stroke="#c9c8c2"/>
+<text x="40" y="357" font-size="15" fill="#546673">1919–2019年 · 100年</text>
+<text x="40" y="401" font-size="36" font-weight="700" fill="#365e73">约367倍</text>
+<text x="420" y="357" font-size="15" fill="#546673">1971–2019年 · 48年</text>
+<text x="420" y="401" font-size="36" font-weight="700" fill="#365e73">约53倍</text>
+</g>
+</svg>
