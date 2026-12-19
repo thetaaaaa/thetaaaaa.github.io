@@ -223,27 +223,6 @@ main {
   color: var(--ink-soft);
 }
 
-/* 缩略图：桌面在右侧占第三栏，窄屏见下方媒体查询 */
-.entry.has-thumb { grid-template-columns: 4.5rem 1fr 6rem; }
-.entry-thumb {
-  display: block;
-  width: 6rem;
-  aspect-ratio: 1;
-  align-self: start;
-  margin-top: .3rem;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--paper-well);
-}
-.entry-thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity .15s ease;
-}
-.entry:hover .entry-thumb img { opacity: .85; }
-
 .empty {
   margin-top: 3rem;
   color: var(--ink-soft);
@@ -732,11 +711,6 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
     gap: .375rem;
   }
   .entry-date { padding-top: 0; }
-  /* 窄屏：日期和正文叠在左边，缩略图缩小后靠右 */
-  .entry.has-thumb { grid-template-columns: 1fr 4.5rem; column-gap: 1rem; }
-  .entry.has-thumb .entry-date { grid-column: 1; grid-row: 1; }
-  .entry.has-thumb .entry-body { grid-column: 1; grid-row: 2; }
-  .entry.has-thumb .entry-thumb { grid-column: 2; grid-row: 1 / span 2; width: 4.5rem; margin-top: 0; }
   .page-heading { margin: 2.5rem 0 2rem; }
   .filter { gap: 1.25rem; font-size: .9375rem; }
   .title-block h1 { font-size: 1.5rem; }
