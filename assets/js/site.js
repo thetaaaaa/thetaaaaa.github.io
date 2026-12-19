@@ -159,26 +159,43 @@
 
       /* 街道图上用站点的朱红和灰；卫星图偏暗，换成黄和白才看得清 */
       var style = getComputedStyle(document.documentElement);
+      var css = function (name, fallback) { return style.getPropertyValue(name).trim() || fallback; };
       var palettes = {
-        streets: { walk: style.getPropertyValue('--seal').trim() || '#8e2c3b', transit: style.getPropertyValue('--ink-soft').trim() || '#5a5f66' },
-        satellite: { walk: '#ffd166', transit: '#ffffff' }
+        streets: { walk: css('--seal', '#8e2c3b'), transit: css('--ink-soft', '#5a5f66'), place: css('--ink', '#1c1e22'), ring: css('--paper', '#ffffff') },
+        satellite: { walk: '#ffd166', transit: '#ffffff', place: '#ffffff', ring: '#1c1e22' }
       };
       function styleFor(f, base) {
         var c = palettes[base];
-        return f.properties.id === 'walk'
+        var id = f.properties.id;
+        if (id === 'place') return { radius: 6, color: c.ring, weight: 2, fillColor: c.place, fillOpacity: 1 };
+        return id === 'walk'
           ? { color: c.walk, weight: 2.5, fillColor: c.walk, fillOpacity: .15 }
           : { color: c.transit, weight: 2, dashArray: '6 6', fillColor: c.transit, fillOpacity: .05 };
       }
+      /* 地标画成小圆点（不用图片图标），名称常显在旁边，点击看地址 */
       var layer = L.geoJSON(data, {
         style: function (f) { return styleFor(f, 'streets'); },
-        onEachFeature: function (f, l) { l.bindTooltip(f.properties.name, { sticky: true }); }
+        pointToLayer: function (f, latlng) { return L.circleMarker(latlng, styleFor(f, 'streets')); },
+        onEachFeature: function (f, l) {
+          if (f.geometry.type === 'Point') {
+            l.bindTooltip(f.properties.name, { permanent: true, direction: 'right', offset: [8, 0], className: 'map-label' });
+            if (f.properties.description) l.bindPopup(f.properties.description);
+          } else {
+            l.bindTooltip(f.properties.name, { sticky: true });
+          }
+        }
       }).addTo(map);
       map.on('baselayerchange', function (e) {
         var base = e.layer === satellite ? 'satellite' : 'streets';
         layer.eachLayer(function (l) { l.setStyle(styleFor(l.feature, base)); });
+        box.classList.toggle('is-satellite', base === 'satellite');
       });
+      /* 初始视野下两个地标只隔几个像素，名称会叠在一起：放大到 13 级再显示 */
+      function toggleLabels() { box.classList.toggle('hide-labels', map.getZoom() < 13); }
+      map.on('zoomend', toggleLabels);
       var home = layer.getBounds();
       map.fitBounds(home, { padding: [12, 12] });
+      toggleLabels();
 
       /* 复位按钮：放在缩放按钮下面，点一下回到最初的视野 */
       var Reset = L.Control.extend({
@@ -211,7 +228,9 @@
         var cap = fig.querySelector('figcaption');
         if (!cap) return;
         var hint = document.createElement('span');
-        hint.textContent = (L.Browser.mobile ? '双指拖动和缩放地图' : '地图可以拖动，点击后可用滚轮缩放') + '，右上角可切换卫星图。';
+        var hasPlaces = data.features.some(function (f) { return f.geometry.type === 'Point'; });
+        hint.textContent = (hasPlaces ? '圆点是地标，放大后显示名称，点击可看地址。' : '') +
+          (L.Browser.mobile ? '双指拖动和缩放地图' : '地图可以拖动，点击后可用滚轮缩放') + '，右上角可切换卫星图。';
         cap.insertBefore(hint, cap.querySelector('a'));
       }
       streets.once('tileload', onFirstTile);

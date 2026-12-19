@@ -708,6 +708,20 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
 .map-canvas .leaflet-control-attribution { font-size: .65rem; }
 .map-canvas .leaflet-tooltip { font-family: var(--han-sans); }
 .map-canvas .map-reset { font-size: 1.15rem; line-height: 30px; text-decoration: none; }
+/* 地标名称：去掉 Leaflet 默认的白底气泡，只留带描边的文字 */
+.map-canvas .map-label {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font-size: .75rem;
+  font-weight: 600;
+  text-shadow: 0 0 2px var(--paper), 0 0 2px var(--paper), 0 0 3px var(--paper);
+}
+.map-canvas .map-label::before { display: none; }
+.map-canvas.hide-labels .map-label { display: none; }
+.map-canvas.is-satellite .map-label { color: #fff; text-shadow: 0 0 2px #000, 0 0 3px #000; }
 @media (prefers-color-scheme: dark) {
   .map-canvas .map-streets { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.85); }
   .map-canvas .leaflet-bar a,
