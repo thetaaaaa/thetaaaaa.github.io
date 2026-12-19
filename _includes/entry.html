@@ -1,6 +1,18 @@
-{%- comment -%} 文章列表里的一条。用法：{% include entry.html post=post %} {%- endcomment -%}
+{%- comment -%} 文章列表里的一条。用法：{% include entry.html post=post %}
+  缩略图：front matter 写了 image 就用它（image.path，也接受直接写路径），
+  否则自动取正文第一张图；正文没有图片的文章只显示文字。 {%- endcomment -%}
 {%- assign post = include.post -%}
-  <li class="entry">
+{%- assign thumb = post.image.path | default: post.image -%}
+{%- unless thumb -%}
+  {%- assign img_parts = post.content | split: '<img src="' -%}
+  {%- if img_parts.size > 1 -%}{%- assign thumb = img_parts[1] | split: '"' | first -%}{%- endif -%}
+{%- endunless -%}
+{%- if thumb -%}
+  {%- comment -%} 正文按 Obsidian 写 ../assets/，列表页在 / 和 /page/2/，统一改成站点根路径 {%- endcomment -%}
+  {%- assign thumb = thumb | replace_first: '../assets/', '/assets/' -%}
+  {%- unless thumb contains '://' -%}{%- assign thumb = thumb | relative_url -%}{%- endunless -%}
+{%- endif %}
+  <li class="entry{% if thumb %} has-thumb{% endif %}">
     <time class="entry-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m" }}</time>
     <div class="entry-body">
       <a class="entry-title" lang="{% if post.title_lang %}{{ post.title_lang }}{% elsif post.lang == 'en' %}en{% else %}zh-Hans{% endif %}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
@@ -11,4 +23,7 @@
       <p class="entry-summary" lang="{% if post.lang == 'en' %}en{% else %}zh-Hans{% endif %}">{{ post.summary }}</p>
       {%- endif %}
     </div>
+    {%- if thumb %}
+    <a class="entry-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ thumb }}" alt="" width="96" height="96" loading="lazy" decoding="async"></a>
+    {%- endif %}
   </li>

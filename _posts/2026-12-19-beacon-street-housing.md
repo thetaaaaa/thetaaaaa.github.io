@@ -143,22 +143,90 @@ Charles B. Rice 把这块地卖给了 Robert Weitze，价格1,326美元。
 
 这张1838年的原图我还没有找到，目前是通过1849年和约1854年这两份合同知道它的存在。
 
-把这些节点放在一起：
+把这些节点放在一起，点击年份可以查看每一份档案：
 
-| 时间 | 档案内容 | 金额 |
-|---|---|---:|
-| 1838年 | Alexander Wadsworth画的规划图（后来的合同中提到） | — |
-| 1849年 | 大地块的贷款 | 800美元 |
-| 约1854年 | 大地块转让 | 910美元 |
-| 1862年 | 大地块转让（含接手的贷款） | 2,300美元 |
-| 1870年 | 约6,630平方英尺的土地转让 | 1,326美元 |
-| 1900年 | 现有房子的登记建造年份 | — |
-| 1919年 | 76–78号房子转让 | 4,500美元 |
-| 1950年 | 母女共同所有 | 象征性金额 |
-| 1971年 | 一对夫妻买入 | 31,000美元 |
-| 2019年 | 家族信托卖给一家公司 | 1,650,000美元 |
-
-*金额都是按当年美元计算。表中每一行买卖的东西并不相同：有分割前的大地块，有分割后的土地，有连房带地，也有贷款。*
+<figure class="timeline" data-timeline aria-label="76–78 Beacon Street 产权链时间线">
+<ol class="tl-list">
+<li class="tl-item" data-kind="note">
+<p class="tl-head"><span class="tl-year">1838</span><span class="tl-what">土地规划图</span><span class="tl-amount">—</span></p>
+<div class="tl-detail">
+<p>测量师 Alexander Wadsworth 在1838年7月画的一张土地规划图，这块地在图上是 Lot No. 1（1号地块）。</p>
+<p>原图还没有找到，目前是通过1849年和约1854年两份合同知道它的存在。</p>
+</div>
+</li>
+<li class="tl-item">
+<p class="tl-head"><span class="tl-year">1849</span><span class="tl-what">大地块的贷款</span><span class="tl-amount">800美元</span></p>
+<div class="tl-detail">
+<p>一笔以这块地作抵押的800美元借款。页面上半部分写着“Lot No. 1”和1838年规划图的出处。</p>
+<p class="tl-ref">Book 557 / Page 401–402　·　指向：1838年规划图</p>
+<img src="/assets/img/beacon-street-housing/history/1849-mortgage.webp" alt="1849年土地抵押合同手写原件" loading="lazy">
+</div>
+</li>
+<li class="tl-item">
+<p class="tl-head"><span class="tl-year">约1854</span><span class="tl-what">大地块转让</span><span class="tl-amount">910美元</span></p>
+<div class="tl-detail">
+<p>转让一块约13,000平方英尺的大地块，差不多是今天这块地的两倍。今天的这块地，后来就是从它分出来的。</p>
+<p class="tl-ref">Book 696 / Page 321　·　指向：1849年贷款合同、1838年规划图</p>
+<img src="/assets/img/beacon-street-housing/history/1854-deed.webp" alt="约1854年土地转让合同手写原件" loading="lazy">
+</div>
+</li>
+<li class="tl-item">
+<p class="tl-head"><span class="tl-year">1862</span><span class="tl-what">大地块转让</span><span class="tl-amount">2,300美元</span></p>
+<div class="tl-detail">
+<p>价格2,300美元，其中1,300美元是买方接手的、上一任业主还没还完的贷款。地块仍是约13,000平方英尺。</p>
+<p class="tl-ref">Book 882 / Page 308　·　指向：Book 696 / Page 321（约1854年）</p>
+<img src="/assets/img/beacon-street-housing/history/1862-deed.webp" alt="1862年土地转让合同原件" loading="lazy">
+</div>
+</li>
+<li class="tl-item">
+<p class="tl-head"><span class="tl-year">1870</span><span class="tl-what">分出来的这块地</span><span class="tl-amount">1,326美元</span></p>
+<div class="tl-detail">
+<p>Charles B. Rice 卖给 Robert Weitze。沿街宽51英尺、往里深130英尺，约6,630平方英尺。之后一百五十年的合同都沿用这套尺寸。</p>
+<p class="tl-ref">Book 1125 / Page 366–367　·　指向：Book 964 / Page 210（1866年）</p>
+<img src="/assets/img/beacon-street-housing/history/1870-deed.webp" alt="1870年土地转让合同原件" loading="lazy">
+</div>
+</li>
+<li class="tl-item" data-kind="note">
+<p class="tl-head"><span class="tl-year">1900</span><span class="tl-what">房子的登记建造年份</span><span class="tl-amount">—</span></p>
+<div class="tl-detail">
+<p>这一年份来自 Somerville 市政府的房产评估数据库，不是一份合同。1919年的合同已经写明地上有房子，两者对得上。</p>
+</div>
+</li>
+<li class="tl-item">
+<p class="tl-head"><span class="tl-year">1919</span><span class="tl-what">连房带地转让</span><span class="tl-amount">4,500美元</span></p>
+<div class="tl-detail">
+<p>Robert Weitze 的遗产执行人 Carrie Melissa Weitze 卖给 Corey M. Elliott。下一页是买方的房贷：借3,000美元，每月还28.75美元。</p>
+<p class="tl-ref">Book 4268 / Page 240–241　·　指向：Book 1125 / Page 366（1870年）</p>
+<img src="/assets/img/beacon-street-housing/history/1919-deed.webp" alt="1919年房屋转让合同原件" loading="lazy">
+</div>
+</li>
+<li class="tl-item">
+<p class="tl-head"><span class="tl-year">1950</span><span class="tl-what">母女共同所有</span><span class="tl-amount">象征性金额</span></p>
+<div class="tl-detail">
+<p>房产登记为母女二人共同所有，合同上的金额不到100美元，是家人之间的过户，不是市场买卖。</p>
+<p class="tl-ref">Book 7602 / Page 416–417</p>
+<img src="/assets/img/beacon-street-housing/history/1950-deed.webp" alt="1950年母女共同持有合同原件" loading="lazy">
+</div>
+</li>
+<li class="tl-item">
+<p class="tl-head"><span class="tl-year">1971</span><span class="tl-what">一对夫妻买入</span><span class="tl-amount">31,000美元</span></p>
+<div class="tl-detail">
+<p>Sara Gertrude Pacheco 卖给 Thomas B. C. Shen 和 Stella Shen 夫妇。</p>
+<p class="tl-ref">Book 12041 / Page 482　·　指向：Book 9749 / Page 528–529（1961年）</p>
+<img src="/assets/img/beacon-street-housing/history/1971-deed.webp" alt="1971年房屋转让合同原件" loading="lazy">
+</div>
+</li>
+<li class="tl-item" data-default>
+<p class="tl-head"><span class="tl-year">2019</span><span class="tl-what">家族信托卖给一家公司</span><span class="tl-amount">1,650,000美元</span></p>
+<div class="tl-detail">
+<p>Stella K.C. Shen 2015 Trust 的受托人卖给 76-82 Beacon Street, LLC。追溯从这一份开始。</p>
+<p class="tl-ref">Book 72267 / Page 131–132</p>
+<img src="/assets/img/beacon-street-housing/history/2019-deed.webp" alt="2019年房产转让合同原件" loading="lazy">
+</div>
+</li>
+</ol>
+<figcaption>金额都是按当年美元计算。每个节点买卖的东西并不相同：有分割前的大地块，有分割后的土地，有连房带地，也有贷款。空心圆点不是合同。</figcaption>
+</figure>
 
 ## 七、我的房东到底是谁？
 

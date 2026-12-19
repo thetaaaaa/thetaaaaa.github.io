@@ -131,12 +131,10 @@ body {
 
 .masthead-nav {
   display: flex;
-  gap: 1.25rem;
   font-family: var(--han), var(--latin);
   font-size: .9375rem;
 }
 .masthead-nav a + a { margin-left: 1.25rem; }
-.masthead-nav { gap: 0; }
 .masthead-nav a {
   color: var(--ink-soft);
   text-decoration: none;
@@ -224,6 +222,27 @@ main {
   line-height: 1.75;
   color: var(--ink-soft);
 }
+
+/* 缩略图：桌面在右侧占第三栏，窄屏见下方媒体查询 */
+.entry.has-thumb { grid-template-columns: 4.5rem 1fr 6rem; }
+.entry-thumb {
+  display: block;
+  width: 6rem;
+  aspect-ratio: 1;
+  align-self: start;
+  margin-top: .3rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--paper-well);
+}
+.entry-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .15s ease;
+}
+.entry:hover .entry-thumb img { opacity: .85; }
 
 .empty {
   margin-top: 3rem;
@@ -392,6 +411,34 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
   height: auto;
   margin-inline: auto;
 }
+.prose figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: auto;
+}
+.prose figure > * { max-width: 100%; }
+.prose figcaption { text-align: center; }
+
+/* 图注：正文的写法是图片单独一段，下一行 *斜体* 一段。
+   这里按结构认出这对段落，全站统一居中，不用在每篇文章里单独设置。
+   :has() 不支持的旧浏览器里图注照常显示，只是不居中。 */
+.prose p:has(> img:only-child, > a:only-child > img:only-child) {
+  margin-bottom: .75em;
+}
+.prose p > img:only-child,
+.prose p > a:only-child > img:only-child { margin-block: 0; }
+.prose p:has(> img:only-child, > a:only-child > img:only-child) + p:has(> em:only-child) {
+  margin-top: 0;
+  text-align: center;
+  font-size: .875em;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+/* 中文没有真斜体，浏览器会把字硬拧斜；图注靠字号和颜色区分就够了 */
+.prose p:has(> img:only-child, > a:only-child > img:only-child) + p:has(> em:only-child):lang(zh-Hans) > em {
+  font-style: normal;
+}
 .prose code {
   overflow-wrap: anywhere;
   background: var(--paper-well);
@@ -407,10 +454,13 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
   .prose pre.shiki span { color: var(--shiki-dark); }
 }
 
-/* Borders remain visible in both themes; wide tables scroll inside the article. */
+/* Borders remain visible in both themes; wide tables scroll inside the article.
+   窄表按内容宽度居中，宽表撑满版心后横向滚动。 */
 .prose table {
   display: block;
+  width: max-content;
   max-width: 100%;
+  margin-inline: auto;
   overflow-x: auto;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
@@ -525,9 +575,7 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
 .colophon-links {
   margin: 0 0 .5rem;
   display: flex;
-  gap: 1.25rem;
 }
-.colophon-links { gap: 0; }
 .colophon-links a + a { margin-left: 1.25rem; }
 .colophon-links a {
   color: var(--ink-soft);
@@ -537,6 +585,133 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
 }
 .colophon-links a:hover { color: var(--seal); border-bottom-color: var(--seal); }
 .colophon-note { margin: 0; color: var(--ink-faint); font-size: .8125rem; }
+
+/* ── 交互时间线 ──────────────────────────────────────────────
+   没有脚本时（RSS、打印）是一列竖排的节点，每个节点带说明和原件；
+   site.js 加上 .is-live 后，变成横向年份轴 + 一次只显示一个节点。 */
+
+.prose .timeline { display: block; margin: 2.25rem 0; }
+.prose .timeline .tl-list { list-style: none; margin: 0; padding: 0; }
+.prose .timeline .tl-item {
+  margin: 0;
+  padding: 0 0 1.5rem 1.1rem;
+  border-left: 1px solid var(--table-rule);
+}
+.prose .timeline .tl-item::marker { content: none; }
+.prose .timeline p { margin: 0 0 .5em; }
+.prose .timeline .tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25em .75em;
+  margin-bottom: .4em;
+  font-family: var(--han-sans);
+}
+.tl-year { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tl-amount { margin-left: auto; color: var(--seal); font-variant-numeric: tabular-nums; }
+.prose .timeline .tl-detail { font-size: .92em; color: var(--ink-soft); }
+.prose .timeline .tl-ref {
+  font-family: var(--han-sans);
+  font-size: .85em;
+  color: var(--ink-faint);
+}
+.prose .timeline img {
+  max-height: 26rem;
+  width: auto;
+  margin: .75rem auto 0;
+  border: 1px solid var(--rule);
+}
+.prose .timeline figcaption { margin-top: .75rem; }
+
+/* 年份轴 */
+.tl-track {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  margin-bottom: .75rem;
+  padding-bottom: .25rem;
+}
+.tl-tab {
+  position: relative;
+  flex: 1 0 3.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem 0 .3rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-family: var(--han-sans);
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* 每个按钮画自己那一段轴线，滚动时连在一起 */
+.tl-tab::before {
+  content: "";
+  position: absolute;
+  top: calc(.35rem + 7px);
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--table-rule);
+}
+.tl-tab:first-child::before { left: 50%; }
+.tl-tab:last-child::before { right: 50%; }
+.tl-dot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--ink-soft);
+  transition: transform .15s ease, background-color .15s ease;
+}
+.tl-tab[data-kind="note"] .tl-dot { background: var(--paper); border-color: var(--paper); }
+.tl-tab:hover { color: var(--ink); }
+.tl-tab:hover .tl-dot { transform: scale(1.15); }
+.tl-tab[aria-selected="true"] { color: var(--seal); font-weight: 600; }
+.tl-tab[aria-selected="true"] .tl-dot {
+  background: var(--seal);
+  box-shadow: 0 0 0 1px var(--seal);
+  transform: scale(1.3);
+}
+.tl-tab[data-kind="note"][aria-selected="true"] .tl-dot { background: var(--paper); }
+
+/* 展开的节点 */
+.prose .timeline.is-live .tl-item {
+  padding: 1rem 0 0;
+  border-left: 0;
+  border-top: 1px solid var(--rule);
+}
+.prose .timeline.is-live .tl-item[hidden] { display: none; }
+.prose .timeline.is-live .tl-head { font-size: 1.05em; }
+.prose .timeline.is-live .tl-year { font-size: 1.25em; }
+
+.tl-step {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: .9rem;
+}
+.tl-step button {
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-family: var(--han-sans);
+  font-size: .8rem;
+  padding: .3em .9em;
+  cursor: pointer;
+}
+.tl-step button:hover:not(:disabled) { color: var(--seal); border-color: var(--seal); }
+.tl-step button:disabled { opacity: .35; cursor: default; }
 
 /* ── 焦点可见 ────────────────────────────────────────────── */
 
@@ -557,6 +732,11 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
     gap: .375rem;
   }
   .entry-date { padding-top: 0; }
+  /* 窄屏：日期和正文叠在左边，缩略图缩小后靠右 */
+  .entry.has-thumb { grid-template-columns: 1fr 4.5rem; column-gap: 1rem; }
+  .entry.has-thumb .entry-date { grid-column: 1; grid-row: 1; }
+  .entry.has-thumb .entry-body { grid-column: 1; grid-row: 2; }
+  .entry.has-thumb .entry-thumb { grid-column: 2; grid-row: 1 / span 2; width: 4.5rem; margin-top: 0; }
   .page-heading { margin: 2.5rem 0 2rem; }
   .filter { gap: 1.25rem; font-size: .9375rem; }
   .title-block h1 { font-size: 1.5rem; }
@@ -585,6 +765,10 @@ span.pager-step { color: var(--ink-faint); opacity: .45; }
     word-break: break-all;
   }
   .embed { display: none; }
+  .tl-track, .tl-step { display: none !important; }
+  .prose .timeline.is-live .tl-item[hidden] { display: block; }
   .prose h2, .prose h3 { break-after: avoid; }
   .prose blockquote, .prose figure { break-inside: avoid; }
+  .prose .timeline { break-inside: auto; }
+  .prose .timeline .tl-item { break-inside: avoid; }
 }
