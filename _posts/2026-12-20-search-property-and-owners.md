@@ -8,7 +8,11 @@ columns: [harvard]
 
 如果只知道美国一栋房子的门牌号，能查到哪些信息？反过来，只知道一个人或一家公司的名字，能不能查到它曾经购买或者出售过的房产？
 
-我用自己住过的房子做了一次实验。我在马萨诸塞州政府的MassGIS地图上输入76 Beacon Street，马上看到了地块边界、建筑年份、产权人和最近一次成交价格。
+我用自己住过的房子做了一次实验。先打开马萨诸塞州政府的 [MassGIS 地籍地图介绍页](https://www.mass.gov/info-details/massachusetts-interactive-property-map)，点击页面正文里的 **Massachusetts Interactive Property Map** 链接进入地图。
+
+![Mass.gov 的 Massachusetts Interactive Property Map 介绍页，正文中有进入地图的链接](/assets/img/beacon-street-housing/history/massgis-property-map-entry.png)
+
+进入地图后，我输入 76 Beacon Street，马上看到了地块边界、建筑年份、产权人和最近一次成交价格。
 
 ![真实查询截图：宗地66_D_4；右侧列有登记业主、面积、评估年份及最近成交信息。](/assets/img/beacon-street-housing/history/massgis-parcel.webp)
 
