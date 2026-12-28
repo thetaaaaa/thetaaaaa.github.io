@@ -1,14 +1,14 @@
 ---
 title: "我如何通过美国公开档案，追溯一处房产188年的产权史？"
 summary: "从1838年的土地规划，到2019年的165万美元交易。"
-date: 2026-12-19 00:00:00 +0800
+date: 2026-12-18 16:00:00 +0000
 lang: zh
 columns: [harvard]
 ---
 
 *从1838年的土地规划，到2019年的165万美元交易。*
 
-我在美国住过一套有5个房间的房子，地址是波士顿附近 Somerville 的 76 Beacon Street，每月总租金4,075美元。
+我在波士顿附近的 Somerville 租的房子位于 78 Beacon Street，有5个房间，每月总租金4,075美元。
 
 为了追溯这处房产的历史，我翻阅了它的公开档案。从最近一次买卖的合同开始，顺着合同里提到的上一份合同一路往前翻，最早的线索指向1838年画的一张土地规划图。那是188年前，离美国发表《独立宣言》只过去了62年。
 
@@ -18,7 +18,7 @@ columns: [harvard]
 
 ![MassGIS显示76至78 Beacon Street宗地的实际地籍边界](/assets/img/beacon-street-housing/history/massgis-parcel.webp)
 
-*MassGIS 地籍地图截图。蓝绿色区域就是我住过的房子所在的那块地，编号 66_D_4。右侧估值是2025财年的数据。*
+*MassGIS 地籍地图截图。蓝绿色区域就是这栋房子所在的地块，编号 66_D_4。右侧估值是2025财年的数据。*
 
 地图上能看到这块地的边界、业主、土地面积、建筑面积、房子的登记建造年份，以及最近一次的成交价。
 
@@ -41,7 +41,7 @@ Somerville 市政府的 [房产评估数据库](https://gis.vgsi.com/somervillem
 
 政府给这处房产估值约145万美元，其中土地占了67%，房子本身只占三分之一。换句话说，房租里很大一部分，付的其实是这块地的位置。
 
-这个位置好在哪里，我住的时候就有体会。这里虽然属于 Somerville，但走路15分钟左右就能到剑桥的工位、地铁站和大超市，不买车也能把学习、工作和生活安排妥当。
+这个位置好在哪里？这里虽然属于 Somerville，但走路15分钟左右就能到剑桥的工位、地铁站和大超市，不买车也能把学习、工作和生活安排妥当。
 
 <figure class="map" data-map="/assets/data/somerville-fifteen-minute-life.geojson">
 <img src="/assets/img/2026-12-11-somerville-fifteen-minute-life/02-hm-1.webp" alt="十五分钟步行范围（半径880米）和五十分钟公共交通范围（半径6.8公里）的卫星地图">
@@ -247,7 +247,7 @@ Charles B. Rice 把这块地卖给了 Robert Weitze，价格1,326美元。
 
 2025年，波士顿大都会地区规划委员会（MAPC）发布了一份研究房地产投资者的报告，[Homes for Profit](https://www.mapc.org/wp-content/uploads/2025/10/Homes-for-Profit-Phase-2-Final-White-Paper-2025.pdf)（第二阶段）。
 
-报告第2页举的例子，正是我住过的这栋76–78 Beacon Street双户住宅。报告用的是78号门牌，但成交日期、165万美元的价格和买方公司名称，都和上面那份合同一致。
+报告第2页举的例子，正是76–78 Beacon Street这栋双户住宅。报告用的是78号门牌，但成交日期、165万美元的价格和买方公司名称，都和上面那份合同一致。
 
 如果只按公司名字统计，76-82 Beacon Street LLC 在交易数据里只买过这一处房子，看上去像个小房东。
 

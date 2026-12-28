@@ -5,13 +5,13 @@
 - id: travel
   title: "美国游记"
   title_en: "Travels in the US"
-  summary: "一年里走过的 17 个州和华盛顿特区：长途旅行、周边一日游和城市漫步。"
+  summary: "美国 17 个州和华盛顿特区：长途旅行、周边一日游和城市漫步。"
   url: /travel/
 
 - id: harvard
   title: "哈佛见闻"
   title_en: "Notes from Harvard"
-  summary: "在哈佛和剑桥的一年：安家、校园活动和生活攻略。"
+  summary: "哈佛校园活动与剑桥生活指南。"
   url: /harvard/
 
 - id: methods
