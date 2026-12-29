@@ -111,9 +111,17 @@ ChatGPT 允许用户添加自行搭建的 MCP 服务，具体可用性取决于�
 
 ## 如何进行配置？
 
-整个配置过程可以分为以下三个步骤。
+看图中的三组连线，按①、②、③的顺序配置。灰色虚线表示提前同步，彩色实线表示在线访问。
 
-### 第一步，设置 Zotero 的云端同步
+<figure style="margin: 1.5em 0;">
+  <picture>
+    <source media="(max-width: 700px)" srcset="/assets/img/2026-12-29-zotero-in-chatgpt/connections-mobile.svg">
+    <img src="/assets/img/2026-12-29-zotero-in-chatgpt/connections.svg" style="display:block;width:100%;height:auto;margin:0 auto;" alt="① 本地电脑把题录同步到 Zotero 官方服务器，把 PDF 同步到 WebDAV 网盘。② 云实例查询题录、读取附件。③ ChatGPT 连接云实例上的 MCP 服务。">
+  </picture>
+  <figcaption>图 1　文献同步后，个人电脑就可以关机。此时，ChatGPT 通过③联系云实例，云实例再通过②查询题录、读取 PDF，全程用不到①。</figcaption>
+</figure>
+
+### ① 将本地文献同步到云端
 
 打开 Zotero，进入「设置」中的「同步」页面。
 
@@ -126,7 +134,7 @@ ChatGPT 允许用户添加自行搭建的 MCP 服务，具体可用性取决于�
 
 完成这一步以后，文献的基本信息和 PDF 原文就都有了可以在线访问的副本。
 
-### 第二步，在云服务器上搭建 MCP 服务
+### ② 让云服务器能够访问文献库
 
 这是整个过程中技术门槛最高的一步。
 
@@ -165,7 +173,7 @@ https://mcp.example.com/mcp
 
 这个地址是给 ChatGPT 使用的。网盘的 WebDAV 地址、密码和 Zotero 密钥留在服务器的配置里，不要贴进聊天框。
 
-### 第三步，将 MCP 服务接入 ChatGPT
+### ③ 将云服务器接入 ChatGPT
 
 在 ChatGPT 网页版中进行以下操作。
 
